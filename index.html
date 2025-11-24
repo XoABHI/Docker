@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Docker from Scratch - Interactive Tutorial</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <span class="docker-logo">🐳</span>
+                <span class="brand-text">DockerLearn</span>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#basics" class="nav-link">Basics</a></li>
+                <li><a href="#installation" class="nav-link">Installation</a></li>
+                <li><a href="#commands" class="nav-link">Commands</a></li>
+                <li><a href="#example" class="nav-link">Example</a></li>
+                <li><a href="#quiz" class="nav-link">Quiz</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero / Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Learn Docker from Scratch</h1>
+            <p class="hero-subtitle">Master containerization and deploy applications with confidence</p>
+            <button class="btn btn-primary" onclick="scrollToSection('basics')">Start Learning</button>
+        </div>
+        <div class="hero-graphic">
+            <div class="docker-container-visual">
+                <div class="container"></div>
+                <div class="container"></div>
+                <div class="container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is Docker? (Basics Section) -->
+    <section class="basics" id="basics">
+        <div class="container-width">
+            <h2>What is Docker?</h2>
+            <p class="section-intro">Docker is a platform that packages your application and all its dependencies into a standardized unit called a container. Think of it as a lightweight, portable box that contains everything your app needs to run.</p>
+
+            <!-- Comparison -->
+            <div class="comparison">
+                <div class="comparison-card">
+                    <h3>❌ Before Docker</h3>
+                    <ul>
+                        <li>Install dependencies on each machine</li>
+                        <li>"Works on my machine" problem</li>
+                        <li>Complex environment setup</li>
+                        <li>Hard to scale applications</li>
+                        <li>Version conflicts common</li>
+                    </ul>
+                </div>
+                <div class="comparison-card">
+                    <h3>✅ With Docker</h3>
+                    <ul>
+                        <li>Same environment everywhere</li>
+                        <li>One command to run the app</li>
+                        <li>Fast and consistent setup</li>
+                        <li>Easy to scale horizontally</li>
+                        <li>No version conflicts</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Key Terms -->
+            <div class="key-terms">
+                <h3>Key Docker Terms</h3>
+                <div class="terms-grid">
+                    <div class="term-card">
+                        <h4>Image</h4>
+                        <p>A blueprint or template for creating containers. It's like a snapshot of an application with all its code, libraries, and dependencies. Immutable and portable.</p>
+                    </div>
+                    <div class="term-card">
+                        <h4>Container</h4>
+                        <p>A running instance of an image. It's a lightweight, standalone executable package that includes the application and everything needed to run it.</p>
+                    </div>
+                    <div class="term-card">
+                        <h4>Docker Engine</h4>
+                        <p>The core runtime that manages images and containers. It handles building, running, and managing containers on your system.</p>
+                    </div>
+                    <div class="term-card">
+                        <h4>Docker Hub</h4>
+                        <p>A public registry where Docker images are stored and shared. Think of it as GitHub for Docker images. Download pre-built images or share your own.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Guide Section -->
+    <section class="installation" id="installation">
+        <div class="container-width">
+            <h2>Installation Guide</h2>
+            <p class="section-intro">Get Docker up and running on your system. Choose your operating system and follow the step-by-step instructions.</p>
+
+            <div class="installation-cards">
+                <!-- Windows -->
+                <div class="install-card">
+                    <h3>🪟 Windows</h3>
+                    <ol>
+                        <li>Download Docker Desktop for Windows from <strong>docker.com</strong></li>
+                        <li>Run the installer and follow the setup wizard</li>
+                        <li>Accept the license agreement</li>
+                        <li>Choose between WSL 2 (recommended) or Hyper-V backend</li>
+                        <li>Complete the installation and restart your computer</li>
+                        <li>Verify installation: Open PowerShell and run <code>docker --version</code></li>
+                    </ol>
+                </div>
+
+                <!-- macOS -->
+                <div class="install-card">
+                    <h3>🍎 macOS</h3>
+                    <ol>
+                        <li>Download Docker Desktop for Mac from <strong>docker.com</strong></li>
+                        <li>Open the <code>.dmg</code> file</li>
+                        <li>Drag the Docker icon to the Applications folder</li>
+                        <li>Launch Docker from Applications</li>
+                        <li>Grant necessary permissions when prompted</li>
+                        <li>Verify installation: Open Terminal and run <code>docker --version</code></li>
+                    </ol>
+                </div>
+
+                <!-- Linux -->
+                <div class="install-card">
+                    <h3>🐧 Linux</h3>
+                    <ol>
+                        <li>Update your system: <code>sudo apt update</code></li>
+                        <li>Install Docker: <code>sudo apt install docker.io</code></li>
+                        <li>Verify installation: <code>docker --version</code></li>
+                        <li>Start Docker service: <code>sudo systemctl start docker</code></li>
+                        <li>Enable on startup: <code>sudo systemctl enable docker</code></li>
+                        <li>Add your user to docker group (optional): <code>sudo usermod -aG docker $USER</code></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Basic Docker Commands Section -->
+    <section class="commands" id="commands">
+        <div class="container-width">
+            <h2>Basic Docker Commands</h2>
+            <p class="section-intro">Learn the most commonly used Docker commands. Click the "Copy" button to copy any command to your clipboard.</p>
+
+            <div class="commands-table">
+                <div class="command-item">
+                    <div class="command-row">
+                        <div class="command-header">
+                            <strong>docker --version</strong>
+                            <span class="command-type">Info</span>
+                        </div>
+                        <p class="command-description">Check the installed Docker version</p>
+                        <div class="command-example">
+                            <pre><code>docker --version</code></pre>
+                            <button class="copy-btn" onclick="copyToClipboard('docker --version')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-row">
+                        <div class="command-header">
+                            <strong>docker pull [image]</strong>
+                            <span class="command-type">Download</span>
+                        </div>
+                        <p class="command-description">Download an image from Docker Hub</p>
+                        <div class="command-example">
+                            <pre><code>docker pull nginx</code></pre>
+                            <button class="copy-btn" onclick="copyToClipboard('docker pull nginx')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-row">
+                        <div class="command-header">
+                            <strong>docker images</strong>
+                            <span class="command-type">List</span>
+                        </div>
+                        <p class="command-description">List all downloaded images on your system</p>
+                        <div class="command-example">
+                            <pre><code>docker images</code></pre>
+                            <button class="copy-btn" onclick="copyToClipboard('docker images')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-row">
+                        <div class="command-header">
+                            <strong>docker ps</strong>
+                            <span class="command-type">List</span>
+                        </div>
+                        <p class="command-description">List running containers</p>
+                        <div class="command-example">
+                            <pre><code>docker ps</code></pre>
+                            <button class="copy-btn" onclick="copyToClipboard('docker ps')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-row">
+                        <div class="command-header">
+                            <strong>docker run [image]</strong>
+                            <span class="command-type">Create</span>
+                        </div>
+                        <p class="command-description">Create and run a new container from an image</p>
+                        <div class="command-example">
+                            <pre><code>docker run -d -p 80:80 nginx</code></pre>
+                            <button class="copy-btn" onclick="copyToClipboard('docker run -d -p 80:80 nginx')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-row">
+                        <div class="command-header">
+                            <strong>docker stop [container-id]</strong>
+                            <span class="command-type">Control</span>
+                        </div>
+                        <p class="command-description">Stop a running container</p>
+                        <div class="command-example">
+                            <pre><code>docker stop a1b2c3d4e5f6</code></pre>
+                            <button class="copy-btn" onclick="copyToClipboard('docker stop a1b2c3d4e5f6')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-row">
+                        <div class="command-header">
+                            <strong>docker rm [container-id]</strong>
+                            <span class="command-type">Delete</span>
+                        </div>
+                        <p class="command-description">Remove a stopped container</p>
+                        <div class="command-example">
+                            <pre><code>docker rm a1b2c3d4e5f6</code></pre>
+                            <button class="copy-btn" onclick="copyToClipboard('docker rm a1b2c3d4e5f6')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Build & Run Your First Container Section -->
+    <section class="example" id="example">
+        <div class="container-width">
+            <h2>Build & Run Your First Container</h2>
+            <p class="section-intro">Let's create and run a simple nginx web server container. This is a practical example that shows Docker in action.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Pull the NGINX Image</h3>
+                        <p>Download the official NGINX image from Docker Hub. NGINX is a popular web server, perfect for learning Docker.</p>
+                        <div class="command-example">
+                            <pre><code>docker pull nginx</code></pre>
+                            <button class="copy-btn" onclick="copyToClipboard('docker pull nginx')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-divider"></div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Run the Container</h3>
+                        <p>Start a container from the image. The <code>-d</code> flag runs it in the background, and <code>-p 80:80</code> maps port 80 from the container to your machine.</p>
+                        <div class="command-example">
+                            <pre><code>docker run -d -p 80:80 --name my-nginx nginx</code></pre>
+                            <button class="copy-btn" onclick="copyToClipboard('docker run -d -p 80:80 --name my-nginx nginx')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-divider"></div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Verify the Container is Running</h3>
+                        <p>Check that your container is running. You should see <code>my-nginx</code> in the list of running containers.</p>
+                        <div class="command-example">
+                            <pre><code>docker ps</code></pre>
+                            <button class="copy-btn" onclick="copyToClipboard('docker ps')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-divider"></div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Access the Web Server</h3>
+                        <p>Open your web browser and navigate to <code>http://localhost</code>. You should see the NGINX welcome page!</p>
+                        <p class="note">💡 <strong>Tip:</strong> If it doesn't load, check if port 80 is already in use on your machine.</p>
+                    </div>
+                </div>
+
+                <div class="step-divider"></div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Stop and Remove the Container</h3>
+                        <p>When you're done, stop the container and remove it to clean up your system.</p>
+                        <div class="command-example">
+                            <pre><code>docker stop my-nginx && docker rm my-nginx</code></pre>
+                            <button class="copy-btn" onclick="copyToClipboard('docker stop my-nginx && docker rm my-nginx')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>🎉 Congratulations!</h4>
+                <p>You just created and ran your first Docker container! This simple example demonstrates the core Docker workflow: pull an image, run a container, and manage its lifecycle.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Small Quiz / Practice Section -->
+    <section class="quiz" id="quiz">
+        <div class="container-width">
+            <h2>Test Your Knowledge</h2>
+            <p class="section-intro">Take this quick quiz to test your understanding of Docker basics. There are no wrong answers—use this to reinforce what you've learned!</p>
+
+            <form class="quiz-form" id="quiz-form">
+                <!-- Question 1 -->
+                <div class="quiz-question">
+                    <h4>1. What is a Docker image?</h4>
+                    <div class="quiz-options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="incorrect1">
+                            <span>A running instance of a container</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="correct">
+                            <span>A blueprint or template for creating containers</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="incorrect2">
+                            <span>A file that stores Docker logs</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="incorrect3">
+                            <span>An operating system like Linux or Windows</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="quiz-question">
+                    <h4>2. Which command shows running containers?</h4>
+                    <div class="quiz-options">
+                        <label class="option">
+                            <input type="radio" name="q2" value="incorrect1">
+                            <span>docker images</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="correct">
+                            <span>docker ps</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="incorrect2">
+                            <span>docker list</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="incorrect3">
+                            <span>docker show</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="quiz-question">
+                    <h4>3. What does the docker pull command do?</h4>
+                    <div class="quiz-options">
+                        <label class="option">
+                            <input type="radio" name="q3" value="incorrect1">
+                            <span>Stops a running container</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="correct">
+                            <span>Downloads an image from Docker Hub</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="incorrect2">
+                            <span>Creates a new image</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="incorrect3">
+                            <span>Connects to a container</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="quiz-question">
+                    <h4>4. Is Docker the same as a virtual machine?</h4>
+                    <div class="quiz-options">
+                        <label class="option">
+                            <input type="radio" name="q4" value="correct">
+                            <span>No, Docker containers are lighter and faster than VMs</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="incorrect1">
+                            <span>Yes, they are exactly the same thing</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="incorrect2">
+                            <span>Docker is just another name for virtual machine</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="incorrect3">
+                            <span>Docker containers require more resources than VMs</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="quiz-question">
+                    <h4>5. What happens when you run docker run?</h4>
+                    <div class="quiz-options">
+                        <label class="option">
+                            <input type="radio" name="q5" value="incorrect1">
+                            <span>It downloads an image from Docker Hub</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="correct">
+                            <span>It creates and starts a new container from an image</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="incorrect2">
+                            <span>It deletes an existing container</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="incorrect3">
+                            <span>It lists all available Docker images</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="checkQuizAnswers()">Check Answers</button>
+            </form>
+
+            <!-- Quiz Results -->
+            <div id="quiz-results" class="quiz-results hidden">
+                <div class="results-summary">
+                    <h3>Your Score</h3>
+                    <div class="score-display" id="score-display">0/5</div>
+                </div>
+                <div id="results-details" class="results-details"></div>
+                <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Retake Quiz</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container-width">
+            <h2>Frequently Asked Questions</h2>
+            <p class="section-intro">Find answers to common questions about Docker. Click on any question to expand and read the answer.</p>
+
+            <div class="faq-items">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is Docker the same as a virtual machine?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No, they are different. Docker containers are much lighter than virtual machines. A VM emulates an entire operating system, while Docker containers share the host OS kernel. This makes containers faster to start, use less memory, and easier to manage. Think of Docker as lightweight, containerized applications rather than full VMs.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Do I need Linux to use Docker?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Not necessarily. Docker was originally built for Linux, but it now works on Windows and macOS through Docker Desktop. Docker Desktop includes a lightweight Linux environment that runs containers. So you can develop and run Docker containers on any modern operating system.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What is the difference between an image and a container?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>An image is like a recipe or blueprint—it's a static, read-only template that defines what goes into a container. A container is a running instance of that image—it's dynamic and can be started, stopped, and removed. You can create multiple containers from the same image, and each container is independent.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Where do I find Docker images?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Docker images are stored in registries. The most popular is Docker Hub (hub.docker.com), which is the official Docker registry. It has millions of pre-built images for databases, web servers, programming languages, and more. You can also create private registries or use other public registries like GitHub Container Registry or Amazon ECR.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I persist data in Docker containers?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>By default, data inside a container is lost when the container is deleted. To persist data, you can use volumes or bind mounts. Volumes are Docker-managed storage that exists outside the container. Bind mounts allow you to link a directory on your host machine to a directory inside the container. Both methods keep your data safe and accessible.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I run multiple containers at the same time?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely! You can run as many containers as your system resources allow. This is one of Docker's superpowers. In production, tools like Docker Compose and Kubernetes help manage multiple containers easily. Each container runs independently and can communicate with other containers through networking.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-width">
+            <p>&copy; 2024 Docker Tutorial Website – Built with pure HTML, CSS, and JavaScript</p>
+            <a href="#home" class="back-to-top" onclick="scrollToSection('home')">↑ Back to Top</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
